@@ -14,7 +14,7 @@ class PhishingAnalysis(BaseModel):
 def analyze_email(email_text: str, api_key: str) -> PhishingAnalysis:
     # Initialize Gemini LLM with the provided key
     llm = ChatGoogleGenerativeAI(
-        model="gemini-1.5-flash", 
+        model="gemini-3.5-flash", 
         google_api_key=api_key, 
         temperature=0.0
     )

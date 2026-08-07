@@ -31,7 +31,7 @@ st.markdown("""
     }
     .centered-title {
         text-align: center;
-        font-size: 56px !important; /* Massive title size */
+        font-size: 56px !important;
         font-weight: 900;
         color: #00FF66 !important;
         margin-bottom: 0px;
@@ -39,7 +39,7 @@ st.markdown("""
     }
     .centered-subtitle {
         text-align: center;
-        font-size: 22px !important; /* Larger subtitle to match */
+        font-size: 22px !important;
         color: #00FF66 !important;
         margin-bottom: 30px;
     }
@@ -91,7 +91,7 @@ with st.sidebar:
     
     st.divider()
     
-    # NEW: Selection for different threat types
+    # Selection for different threat types
     st.markdown("### 📡 Select Threat Channel")
     input_type = st.radio("Choose what to analyze:", ["Email", "SMS", "URL/Link"], label_visibility="collapsed")
     
@@ -116,7 +116,6 @@ with st.sidebar:
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    # Dynamic labels and placeholders based on selected input type
     labels = {
         "Email": "Paste Raw Email Content (Headers & Body):",
         "SMS": "Paste Suspicious SMS Text Message:",
@@ -135,7 +134,7 @@ with col1:
         placeholder=placeholders[input_type]
     )
 
-    # Sync user typing back to session state to avoid clear-outs
+    # Sync user typing back to session state
     if user_input != st.session_state.input_text:
         st.session_state.input_text = user_input
 
@@ -155,7 +154,7 @@ if st.button("Analyze Threat Level", type="primary", use_container_width=True):
     else:
         with st.spinner("🤖 AI Agent is inspecting data, searching for urgency traps, and evaluating risk..."):
             try:
-                # Add context for the backend LLM so it knows exactly what it's looking at
+                # Add context for the backend LLM so it processes Email, SMS, or Link properly
                 backend_context = f"[{input_type} Analysis]\n\n{user_input}"
                 
                 # Call backend agent logic

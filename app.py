@@ -31,7 +31,18 @@ st.markdown("""
         margin-bottom: 30px;
     }
     </style>
-""", unsafe_allow_html=True)
+"""
+            /* Style the primary button to be jet black with neon green text */
+.stButton > button[kind="primary"] {
+    background-color: #000000 !important;
+    color: #00FF66 !important;
+    border: 1px solid #00FF66 !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #111111 !important;
+    border-color: #00FF66 !important;
+} , unsafe_allow_html=True)
 
 # 2. Header Section
 st.markdown('<p class="main-title">🛡️ Email Phishing & Threat Detector Agent</p>', unsafe_allow_html=True)

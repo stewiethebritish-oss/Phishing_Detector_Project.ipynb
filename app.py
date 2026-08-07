@@ -42,7 +42,7 @@ with st.sidebar:
     st.markdown("✅ **LOW** (0-29)")
     
     st.divider()
-    st.info("BCA AI/ML Training Project — Expanded Edition.")
+    
 
 # 4. Main Interface Layout
 col1, col2 = st.columns([2, 1])

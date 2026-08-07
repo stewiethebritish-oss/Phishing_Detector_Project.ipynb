@@ -12,7 +12,7 @@ class ThreatAnalysis(BaseModel):
     payload_risk: str = Field(description="Evaluation of attached links, phone numbers, or call-to-actions.")
     recommendation: str = Field(description="Suggested user action based on risk level.")
 
-def analyze_threat(input_text: str, input_category: str, api_key: str) -> ThreatAnalysis:
+def analyze_email(email_text, api_key) -> ThreatAnalysis:
     # Initialize Gemini LLM with the provided key (using 3.5-flash)
     llm = ChatGoogleGenerativeAI(
         model="gemini-3.5-flash", 

@@ -35,10 +35,10 @@ with st.sidebar:
     api_key = st.text_input("Enter Gemini API Key", type="password", help="Get your key from Google AI Studio")
     
     st.divider()
-    st.markdown("### 📌 Threat Tiers Guide")
+    st.markdown("###  Threat Tiers Guide")
     st.markdown("🚨 **CRITICAL** (70-100)")
     st.markdown("⚠️ **HIGH** (50-69)")
-    st.markdown("⚡ **MEDIUM** (30-49)")
+    st.markdown("🧐 **MEDIUM** (30-49)")
     st.markdown("✅ **LOW** (0-29)")
     
     st.divider()
@@ -92,9 +92,9 @@ if "demo_text" in st.session_state and not input_data:
 # 5. Analysis Trigger & Execution
 if st.button("Analyze Threat Level", type="primary", use_container_width=True):
     if not api_key:
-        st.error("⚠️ Please enter your Google Gemini API Key in the sidebar.")
+        st.error(" Please enter your Google Gemini API Key in the sidebar.")
     elif not input_data.strip():
-        st.warning(f"⚠️ Please enter data into the {threat_category} text box.")
+        st.warning(f" Please enter data into the {threat_category} text box.")
     else:
         with st.spinner(f"🤖 AI Agent is evaluating {threat_category} vectors and heuristics..."):
             try:

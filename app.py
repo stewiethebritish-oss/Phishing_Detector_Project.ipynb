@@ -10,23 +10,33 @@ st.set_page_config(
 
 st.markdown("""
     <style>
-    /* Change overall app text color to neon green */
+    /* Default app text color */
     .stApp {
         color: #00FF66;
     }
+    /* Main body headings and text */
     h1, h2, h3, h4, h5, h6, p, label {
         color: #00FF66 !important;
     }
+    /* Target ONLY sidebar text and make it clean white */
+    section[data-testid="stSidebar"] h1, 
+    section[data-testid="stSidebar"] h2, 
+    section[data-testid="stSidebar"] h3, 
+    section[data-testid="stSidebar"] p, 
+    section[data-testid="stSidebar"] label, 
+    section[data-testid="stSidebar"] span {
+        color: #FFFFFF !important;
+    }
     .centered-title {
         text-align: center;
-        font-size: 38px;
-        font-weight: 700;
+        font-size: 48px; /* Increased size here */
+        font-weight: 800;
         color: #00FF66 !important;
         margin-bottom: 5px;
     }
     .centered-subtitle {
         text-align: center;
-        font-size: 16px;
+        font-size: 18px; /* Slightly larger subtitle */
         color: #00FF66 !important;
         margin-bottom: 30px;
     }
@@ -48,7 +58,6 @@ st.markdown("""
     }
     </style>
 """, unsafe_allow_html=True)
-
 # 2. Centered Header Section
 st.markdown('<p class="centered-title">🛡️ Email Phishing & Threat Detector Agent</p>', unsafe_allow_html=True)
 st.markdown('<p class="centered-subtitle">AI-Powered Cybersecurity Threat Classifier</p>', unsafe_allow_html=True)

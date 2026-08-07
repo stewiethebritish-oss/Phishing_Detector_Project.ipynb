@@ -39,14 +39,13 @@ with st.sidebar:
     api_key = st.text_input("Enter Gemini API Key", type="password", help="Get your key from Google AI Studio")
     
     st.divider()
-    st.markdown("### 📌 Threat Tiers Guide")
+    st.markdown("### Threat Tiers Guide")
     st.markdown("🚨 **CRITICAL** (70-100)")
     st.markdown("⚠️ **HIGH** (50-69)")
-    st.markdown("⚡ **MEDIUM** (30-49)")
+    st.markdown("🧐 **MEDIUM** (30-49)")
     st.markdown("✅ **LOW** (0-29)")
     
     st.divider()
-    st.info("Developed for BCA 3rd Year AI/ML Summer Training Project.")
 
 # 4. Main Interface Layout
 col1, col2 = st.columns([2, 1])

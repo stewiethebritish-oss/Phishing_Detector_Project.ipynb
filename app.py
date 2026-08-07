@@ -11,19 +11,24 @@ st.set_page_config(
 # Custom CSS injection for a professional look
 st.markdown("""
     <style>
+    /* Change overall app text color to neon green */
+    .stApp {
+        color: #00FF66;
+    }
+    /* Style headings and markdown text */
+    h1, h2, h3, h4, h5, h6, p, label, .streamlit-expanderHeader {
+        color: #00FF66 !important;
+    }
     .main-title {
         font-size: 36px;
         font-weight: 700;
-        color: #FF4B4B;
+        color: #00FF66 !important;
         margin-bottom: 0px;
     }
     .sub-title {
         font-size: 16px;
-        color: #6c757d;
+        color: #00FF66 !important;
         margin-bottom: 30px;
-    }
-    .stAlert {
-        border-radius: 10px;
     }
     </style>
 """, unsafe_allow_html=True)

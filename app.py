@@ -3,7 +3,7 @@ from detector import analyze_email
 
 # 1. Page Configuration & Styling
 st.set_page_config(
-    page_title="AI Phishing Threat Detector", 
+    page_title="Multi-Channel Threat Detector", 
     page_icon="🛡️", 
     layout="wide"
 )
@@ -25,7 +25,8 @@ st.markdown("""
     section[data-testid="stSidebar"] h3, 
     section[data-testid="stSidebar"] p, 
     section[data-testid="stSidebar"] label, 
-    section[data-testid="stSidebar"] span {
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] div {
         color: #FFFFFF !important;
     }
     .centered-title {
@@ -52,6 +53,16 @@ st.markdown("""
         background-color: #111111 !important;
         border-color: #00FF66 !important;
     }
+    /* Style secondary buttons in sidebar */
+    .stButton > button[kind="secondary"] {
+        background-color: #222222 !important;
+        color: #00FF66 !important;
+        border: 1px solid #00FF66 !important;
+    }
+    .stButton > button[kind="secondary"]:hover {
+        background-color: #00FF66 !important;
+        color: #000000 !important;
+    }
     .stAlert {
         border-radius: 10px;
     }
@@ -64,8 +75,12 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
+# Initialize Session State for dynamic inputs
+if "input_text" not in st.session_state:
+    st.session_state.input_text = ""
+
 # 2. Header Section
-st.markdown('<p class="centered-title">🛡️ Email Phishing & Threat Detector Agent</p>', unsafe_allow_html=True)
+st.markdown('<p class="centered-title">🛡️ AI Phishing & Threat Detector Agent</p>', unsafe_allow_html=True)
 st.markdown('<p class="centered-subtitle">Powered by LangChain, Google Gemini, and Pydantic Structured Outputs</p>', unsafe_allow_html=True)
 
 # 3. Sidebar Configuration
@@ -75,53 +90,76 @@ with st.sidebar:
     api_key = st.text_input("Enter Gemini API Key", type="password", help="Get your key from Google AI Studio")
     
     st.divider()
+    
+    # NEW: Selection for different threat types
+    st.markdown("### 📡 Select Threat Channel")
+    input_type = st.radio("Choose what to analyze:", ["Email", "SMS", "URL/Link"], label_visibility="collapsed")
+    
+    # Dynamic Sample Loader
+    if st.button(f"Load Demo {input_type}"):
+        if input_type == "Email":
+            st.session_state.input_text = """From: admin-support@secure-apple-id.com\nSubject: Final Notice: Your Apple ID is locked!\n\nDear User, We detected unauthorized login attempts. If you do not verify your credentials within 24 hours, your account will be permanently terminated. Click here: http://bit.ly/apple-verify-secure"""
+        elif input_type == "SMS":
+            st.session_state.input_text = "URGENT: Your package from USPS is currently on hold due to missing address info. Click the link to update your details to avoid return: http://usps-tracking-auth.com/update"
+        elif input_type == "URL/Link":
+            st.session_state.input_text = "http://www.paypal-update-security-alert-center.com/login.php?session=847583"
+        st.rerun()
+
+    st.divider()
     st.markdown("### 📌 Threat Tiers Guide")
     st.markdown("🚨 **CRITICAL** (70-100)")
     st.markdown("⚠️ **HIGH** (50-69)")
     st.markdown("⚡ **MEDIUM** (30-49)")
     st.markdown("✅ **LOW** (0-29)")
-    
-    st.divider()
-    st.info("Developed for BCA 3rd Year AI/ML Summer Training Project.")
 
 # 4. Main Interface Layout
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    email_input = st.text_area(
-        "Paste Raw Email Content (Include Headers & Body for best results):", 
+    # Dynamic labels and placeholders based on selected input type
+    labels = {
+        "Email": "Paste Raw Email Content (Headers & Body):",
+        "SMS": "Paste Suspicious SMS Text Message:",
+        "URL/Link": "Paste Suspicious URL / Link:"
+    }
+    placeholders = {
+        "Email": "From: security@bank.com\nSubject: URGENT...",
+        "SMS": "Your account has been locked. Click here...",
+        "URL/Link": "https://suspicious-website.com"
+    }
+    
+    user_input = st.text_area(
+        labels[input_type], 
+        value=st.session_state.input_text,
         height=280,
-        placeholder="From: security-update@bank-login.com\nSubject: URGENT: Account Suspended...\n\nClick here immediately to verify your details."
+        placeholder=placeholders[input_type]
     )
+
+    # Sync user typing back to session state to avoid clear-outs
+    if user_input != st.session_state.input_text:
+        st.session_state.input_text = user_input
 
 with col2:
     st.markdown("### 🔍 Quick Instructions")
     st.markdown("1. Enter your API key in the sidebar.")
-    st.markdown("2. Paste any email sample into the box.")
-    st.markdown("3. Click **Analyze Threat Level** to run the AI agent workflow.")
-    
-    # Quick fill sample button for quick demonstration during presentation
-    if st.button("Load Sample Phishing Email"):
-        st.session_state.sample_mail = """From: admin-support@secure-apple-id.com
-Subject: Final Notice: Your Apple ID is locked!
-Dear User, We detected unauthorized login attempts. If you do not verify your credentials within 24 hours, your account will be permanently terminated. Click here: http://bit.ly/apple-verify-secure"""
-        st.rerun()
-
-# Handle sample mail state load
-if "sample_mail" in st.session_state and not email_input:
-    email_input = st.session_state.sample_mail
+    st.markdown("2. Choose your input channel type.")
+    st.markdown("3. Paste the suspicious text or link.")
+    st.markdown("4. Click analyze to trigger the AI agent workflow.")
 
 # 5. Analysis Trigger & Execution
 if st.button("Analyze Threat Level", type="primary", use_container_width=True):
     if not api_key:
         st.error("⚠️ Please enter your Google Gemini API Key in the sidebar to proceed.")
-    elif not email_input.strip():
-        st.warning("⚠️ Please paste an email body or header to analyze.")
+    elif not user_input.strip():
+        st.warning(f"⚠️ Please paste an {input_type} to analyze.")
     else:
-        with st.spinner("🤖 AI Agent is scanning headers, searching for urgency traps, and evaluating risk..."):
+        with st.spinner("🤖 AI Agent is inspecting data, searching for urgency traps, and evaluating risk..."):
             try:
-                # Call backend agent logic with the 3.5-flash model we updated
-                result = analyze_email(email_input, api_key)
+                # Add context for the backend LLM so it knows exactly what it's looking at
+                backend_context = f"[{input_type} Analysis]\n\n{user_input}"
+                
+                # Call backend agent logic
+                result = analyze_email(backend_context, api_key)
                 
                 st.divider()
                 st.subheader("📊 Threat Assessment Results")
@@ -134,23 +172,23 @@ if st.button("Analyze Threat Level", type="primary", use_container_width=True):
                 with m_col2:
                     st.metric(label="Assigned Risk Tier", value=result.risk_level)
                 with m_col3:
-                    st.metric(label="Detection Engine", value="Gemini + LangChain")
+                    st.metric(label="Target Channel", value=input_type)
                 
                 # Visual Progress Bar for Risk Score
                 st.progress(result.risk_score / 100)
                 
                 # Dynamic visual alert banner based on level
                 if result.risk_level == "CRITICAL":
-                    st.error(f"🚨 **CRITICAL THREAT DETECTED:** This email exhibits high probability of a targeted phishing attack. Do not interact.")
+                    st.error(f"🚨 **CRITICAL THREAT DETECTED:** This {input_type} exhibits high probability of a targeted phishing attack. Do not interact.")
                 elif result.risk_level == "HIGH":
-                    st.warning(f"⚠️ **HIGH RISK WARNING:** Suspicious indicators found. Verify sender identity independently.")
+                    st.warning(f"⚠️ **HIGH RISK WARNING:** Suspicious indicators found. Verify source identity independently.")
                 elif result.risk_level == "MEDIUM":
                     st.info(f"⚡ **MEDIUM RISK:** Exercise caution. Inspect links and language carefully.")
                 else:
-                    st.success(f"✅ **LOW RISK:** The email appears legitimate, but maintain standard vigilance.")
+                    st.success(f"✅ **LOW RISK:** The {input_type} appears legitimate, but maintain standard vigilance.")
                 
-                # Detailed breakdown using tabs or clean expanders
-                tab1, tab2, tab3 = st.tabs(["🔍 Header & Spoofing", "📝 Content Analysis", "💡 Recommended Action"])
+                # Detailed breakdown using tabs
+                tab1, tab2, tab3 = st.tabs(["🔍 Source & Structure", "📝 Content Analysis", "💡 Recommended Action"])
                 
                 with tab1:
                     st.write(result.header_analysis)

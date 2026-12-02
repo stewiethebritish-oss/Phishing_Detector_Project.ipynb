@@ -11,9 +11,10 @@ st.set_page_config(
 # Custom CSS injection for the neon/cyber styling
 st.markdown("""
     <style>
-    /* Default app text color */
+    /* Default app text color and pure black background */
     .stApp {
         color: #00FF66;
+        background-color: #000000 !important;
     }
     /* Main body headings and text */
     h1, h2, h3, h4, h5, h6, p, label {
@@ -87,7 +88,17 @@ st.markdown('<p class="centered-subtitle">Powered by LangChain, Google Gemini, a
 with st.sidebar:
     st.image("https://img.icons8.com/color/96/cyber-security.png", width=80)
     st.header("Control Panel")
-    api_key = st.text_input("Enter Gemini API Key", type="password", help="Get your key from Google AI Studio")
+    try:
+        default_api_key = st.secrets.get("GEMINI_API_KE", "")
+    except Exception:
+        default_api_key = ""
+
+    api_key = st.text_input(
+        "Enter Gemini API Key",
+        value=default_api_key,
+        type="password",
+        help="Loaded from Streamlit secrets if configured, or paste your key here.",
+    )
     
     st.divider()
     
